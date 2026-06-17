@@ -1,0 +1,184 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary);background:transparent}
+.page{display:none;padding:1.5rem 0 3rem}
+.page.active{display:block}
+.site-title{font-size:22px;font-weight:500;margin-bottom:6px}
+.site-sub{font-size:14px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:2rem;max-width:520px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;cursor:pointer;transition:border-color .15s}
+.card:hover{border-color:var(--color-border-secondary)}
+.card-name{font-size:15px;font-weight:500;margin-bottom:4px}
+.card-tag{font-size:12px;color:var(--color-text-secondary);margin-bottom:10px}
+.card-line{font-size:13px;color:var(--color-text-secondary);line-height:1.5}
+.arrow{font-size:13px;color:var(--color-text-secondary);margin-top:12px;display:block}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--color-text-secondary);cursor:pointer;margin-bottom:1.5rem;background:none;border:none;padding:0}
+.back:hover{color:var(--color-text-primary)}
+.detail-header{margin-bottom:1.75rem;padding-bottom:1.25rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.detail-name{font-size:22px;font-weight:500;margin-bottom:4px}
+.detail-tag{font-size:13px;color:var(--color-text-secondary)}
+.dim{margin-bottom:1.5rem}
+.dim-label{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.dim-text{font-size:14px;line-height:1.75;color:var(--color-text-primary)}
+.risk-box{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.75rem 1rem;margin-top:.5rem}
+.risk-box .dim-text{color:var(--color-text-secondary);font-style:italic}
+</style>
+
+<div id="home" class="page active">
+  <h2 class="sr-only">Eight meditation traditions — overview and navigation</h2>
+  <p class="site-title">Meditation traditions compared</p>
+  <p class="site-sub">Eight contemporary systems mapped across samādhi, primary object, mindfulness development, concentration–insight relationship, key emphasis, and main risk. Select a tradition to read more.</p>
+  <div class="grid" id="cards"></div>
+</div>
+
+<div id="detail" class="page">
+  <button class="back" onclick="showHome()"><i class="ti ti-arrow-left" aria-hidden="true"></i> All traditions</button>
+  <div class="detail-header">
+    <div class="detail-name" id="d-name"></div>
+    <div class="detail-tag" id="d-tag"></div>
+  </div>
+  <div id="d-dims"></div>
+</div>
+
+<script>
+const traditions = [
+  {
+    name: "Pa Auk",
+    tag: "Burmese Theravāda — samādhi-first",
+    summary: "Requires deep jhāna before any insight practice begins.",
+    dims: {
+      "Role of samādhi": "Samādhi is the prerequisite, not a support. Full absorption (appanā samādhi) is required before vipassanā is introduced. The tradition follows the classical Visuddhimagga path precisely: sīla first, then deep samādhi, then paññā. Without the nimitta and stable jhāna, the practitioner does not advance to insight work.",
+      "Primary object": "The breath at the nostrils, developed until a luminous sign (paṭibhāga-nimitta) appears and replaces the breath sensation. From there, the practitioner works through the 40 meditation subjects (kammaṭṭhāna) laid out in the Visuddhimagga — earth kasiṇa, colour kasiṇas, four brahma-vihārā, and the four elements, among others.",
+      "How mindfulness is developed": "Through a strict, sequential structure under close teacher supervision. Each stage requires teacher authorization before moving on. The practitioner works in intensive retreat, often for months or years. Sīla underpins everything; without ethical purity, samādhi is held to be impossible.",
+      "Concentration → insight relationship": "Strictly sequential. Concentration produces a quality of luminous clarity — the 'light of wisdom' — from which the practitioner then analyses the three characteristics of phenomena (anicca, dukkha, anattā). There is no vipassanā without prior jhāna in this system.",
+      "Key emphasis": "Depth and purity of absorption. The nimitta is treated as a precise diagnostic — its brightness, stability, and colour indicate the depth of samādhi. The Abhidhamma framework is used rigorously: the practitioner learns to distinguish mental factors, consciousness moments, and material phenomena with precision.",
+      "Main risk or limitation": "The nimitta requirement effectively gatekeeps insight for many practitioners; those who cannot produce a clear nimitta may practice for years without advancing. The system also risks producing subtle attachment to jhāna states as objects of attainment, and the intensive retreat format is inaccessible to most lay practitioners."
+    }
+  },
+  {
+    name: "Culadasa (TMI)",
+    tag: "Theravāda-influenced — staged cognitive model",
+    summary: "Ten-stage map built on a dual-process model of attention and awareness.",
+    dims: {
+      "Role of samādhi": "Samādhi is cultivated systematically before deep insight is possible. The 10-stage model brings the practitioner through increasingly stable attention and metacognitive awareness, with full meditative joy (pīti) and tranquility arising around stages 7–8. These are understood as prerequisites for effortless insight in later stages.",
+      "Primary object": "The tactile sensations of the breath at the nostrils in early stages, expanding to the whole-body breath experience and eventually to mental objects as attention stabilizes. The choice of object is deliberate and pedagogically graded.",
+      "How mindfulness is developed": "Through a detailed stage-by-stage curriculum, with specific techniques for each stage — checking in, following the breath, connecting, labeling, body scanning, and so on. Metacognitive introspective awareness is trained explicitly as a separate faculty from directed attention; this dual-process distinction is central to TMI's theoretical framework.",
+      "Concentration → insight relationship": "Largely sequential, with increasing overlap in later stages. Deep samādhi (stage 8 and beyond) enables insight to arise with less effort. However, Culadasa also teaches that insight can arise at any stage, and encourages practitioners not to treat samādhi as the sole gateway to awakening.",
+      "Key emphasis": "The cognitive model itself — the distinction between attention (spotlight) and peripheral awareness (background), and the sub-mind theory of consciousness where competing mental processes are trained into coherence. It is the most theoretically elaborated system in contemporary Theravāda-adjacent practice.",
+      "Main risk or limitation": "The detailed model can become an object of fascination rather than a vehicle for liberation. Practitioners sometimes spend significant energy stage-checking and self-assessing rather than actually meditating. The cognitive framework, while useful, can reinforce the very self-monitoring habits that practice is meant to dissolve."
+    }
+  },
+  {
+    name: "MIDL / Procter",
+    tag: "Contemporary Theravāda — softening-based",
+    summary: "Samādhi and wisdom co-arise through progressive relaxation of resistance.",
+    dims: {
+      "Role of samādhi": "Samādhi is not sequentially prior to insight but co-arises with it. The practice of softening — meeting resistance, tension, and hindrance with acceptance rather than effort — simultaneously deepens stillness and clarity. The GOSS framework (Ground, Object, Stillness, Silence) describes this integration rather than a progression from one to the other.",
+      "Primary object": "The breath sensations, with the object becoming progressively more refined as practice deepens. The practitioner moves through 12 Meditation Markers and corresponding hindrances — the object and the relationship to it evolve together. Rather than fixing the object, the system tracks what the mind can receive at each stage of development.",
+      "How mindfulness is developed": "Through softening — the deliberate, somatic release of efforting, grasping, and resistance. Each hindrance is met as a stage to work through rather than an obstacle to overcome. Sīla (ethical intention) is treated as foundational and is woven into the practice architecture rather than separated out as a prior phase.",
+      "Concentration → insight relationship": "Simultaneous and mutually conditioning. Softening is itself a form of insight — recognizing that resistance is a constructed response, not a given. As softening deepens, both samādhi and wisdom deepen together. The progression through Markers and hindrances tracks this joint development.",
+      "Key emphasis": "The GOSS framework and the specificity of the Marker/hindrance progression. The practice is unusually precise about what the practitioner should notice at each stage, making it navigable without intensive retreat. Softening as the single universal tool gives the system coherence and accessibility.",
+      "Main risk or limitation": "The instruction to 'soften' can be difficult to operationalize without direct teacher feedback — it is easy to mistake suppression or withdrawal for genuine softening. The stage-based structure, while helpful, can create subtle achievement-seeking. Access to Procter's teaching directly (or via audio) significantly aids transmission."
+    }
+  },
+  {
+    name: "Thai Forest / Ajahn Chah",
+    tag: "Theravāda — surrender and ordinariness",
+    summary: "Samādhi and insight arise naturally through letting go, not through engineering.",
+    dims: {
+      "Role of samādhi": "Samādhi is a natural byproduct of non-grasping rather than a constructed achievement. It is not systematically cultivated through stage-maps but allowed to arise as resistance falls away. The teacher-student relationship and the monastic container (vinaya) provide the conditions; the practitioner's job is surrender, not technique.",
+      "Primary object": "Whatever arises — breath is often used as an initial anchor, but awareness itself becomes the resting ground. The Thai Forest tradition does not fix the object rigidly; the quality of knowing is more important than what is known.",
+      "How mindfulness is developed": "Through daily life, not formal stages. Effort and surrender are held in a creative tension; Ajahn Chah's teaching is full of paradox — 'try hard, but don't try.' The teacher relationship is central and often functions through indirect pointing rather than explicit instruction. Sīla and monastic form provide structural support.",
+      "Concentration → insight relationship": "Non-linear and non-sequential. Insight can precede, accompany, or dissolve samādhi. The tradition is skeptical of elaborate maps and of the project of tracking one's own progress. Suchness is not manufactured; it is recognized when grasping stops.",
+      "Key emphasis": "Simplicity, ordinariness, and trust. The teaching constantly deflects from technique toward attitude — 'let go,' 'don't cling,' 'just this.' The forest environment, the teacher's embodied presence, and the rhythm of vinaya together create conditions for this deflection to land.",
+      "Main risk or limitation": "The vagueness that is the tradition's strength can also leave practitioners without enough traction — especially those without access to a residential teacher or community. 'Just let go' can mask avoidance of difficult territory. The teaching is highly transmission-dependent and does not translate easily into self-directed lay practice."
+    }
+  },
+  {
+    name: "Mahasi",
+    tag: "Burmese Theravāda — noting method",
+    summary: "Continuous noting generates momentum; access concentration is sufficient.",
+    dims: {
+      "Role of samādhi": "Access concentration (upacāra samādhi) is sufficient — deep absorption is not required and is not the goal. Momentary concentration (khaṇika samādhi) is built through the continuity of noting. The practice is vipassanā-primary from the very first session.",
+      "Primary object": "The rise and fall of the abdomen, with noting labels applied to all arising phenomena. The practitioner labels each experience — 'rising, falling, sitting, touching, thinking, hearing' — approximately six times per second in intensive retreat, maintaining awareness across all six sense doors.",
+      "How mindfulness is developed": "Through the momentum of unbroken noting. Mindfulness is understood as a kind of attentional continuity; the more continuously phenomena are noted, the more clearly their three characteristics appear. Intensive retreat format (often weeks or months of 18+ hours of formal practice per day) is considered optimal.",
+      "Concentration → insight relationship": "Parallel: noting simultaneously generates both momentary concentration and insight. The two are not sequential but mutually supporting. As concentration strengthens through noting, the three characteristics become more vivid; as insight deepens, concentration stabilizes further.",
+      "Key emphasis": "Speed and continuity. The method is designed for rapid insight — practitioners who maintain strong noting often move through the insight knowledges (nanas) relatively quickly in retreat. The system is well-documented, teachable to groups, and does not require years of samādhi development before insight work begins.",
+      "Main risk or limitation": "Noting can become mechanical, generating a kind of attentional covering rather than genuine insight. The rapid retreat format can produce instability — especially around the dukkha-nanas — without adequate integration support. Some practitioners find that noting creates a subtle subject-object split that insight practice is meant to dissolve."
+    }
+  },
+  {
+    name: "Ingram (MCTB)",
+    tag: "Pragmatic Dharma — mapwork and noting",
+    summary: "Progress tracked via insight knowledges; fearless engagement with difficult territory.",
+    dims: {
+      "Role of samādhi": "Momentary concentration, sufficient to sustain noting, is all that is formally required. Jhāna is explicitly optional — Ingram describes a 'jhāna sidetrack' risk where practitioners become attached to absorptive states rather than advancing through insight. That said, MCTB2 is more nuanced, acknowledging jhāna's value for certain practitioners.",
+      "Primary object": "Abdomen or any predominant sensory object. The practitioner notes whatever is most vivid — sensation, sound, mental content — and moves attention to follow the most prominent arising. The goal is bare, rapid contact with phenomena as they are.",
+      "How mindfulness is developed": "Through consistent noting combined with active mapwork. The practitioner tracks progress through the nanas (insight knowledges), particularly the challenging territory of the A&P (arising and passing of phenomena) and the subsequent dukkha-nanas. Mapping one's own territory is treated as a legitimate and useful practice tool.",
+      "Concentration → insight relationship": "Parallel, with insight primary. Concentration is cultivated in service of insight, not as an end in itself. The progression through nanas is the organizing principle; concentration supports the clarity needed to move through them.",
+      "Key emphasis": "Fearlessness and pragmatism. Ingram's central contribution is naming the dark night territory explicitly and insisting that it can be navigated rather than avoided. The book's directness and lack of mystification made previously esoteric material widely accessible. Progress is treated as real, trackable, and discussable.",
+      "Main risk or limitation": "The dark night territory (dissolution, fear, misery, disgust, desire for deliverance) can be genuinely destabilizing without adequate support, especially for practitioners without a teacher. The mapping framework can also feed attainment-seeking and comparison — the spiritual materialism that serious practitioners most need to dissolve."
+    }
+  },
+  {
+    name: "Shinzen Young (UM)",
+    tag: "Contemporary secular — systematic decomposition",
+    summary: "Experience decomposed into components; equanimity and concentration are trainable variables.",
+    dims: {
+      "Role of samādhi": "Concentration is one of three core 'flavors' (along with clarity and equanimity) that combine to determine the quality of practice. The system is modular — a practitioner can work with whatever combination is accessible. High equanimity can partially substitute for high concentration; the three factors are interdependent rather than sequential.",
+      "Primary object": "Any sensory event, parsed into its component streams: See (visual), Hear (auditory), Feel (somatic), each divided into Inner and Outer. The object is always a broken-down component — 'Feel In' (internal body sensation), 'Hear Out' (external sound) — not the gestalt experience. This decomposition is the method.",
+      "How mindfulness is developed": "Through explicit technique training with granular feedback. The system quantifies progress using a 0–10 scale for concentration, clarity, and equanimity. Techniques are named and numbered, allowing practitioners to identify gaps and track development. The method is highly teachable in secular, clinical, and workplace contexts.",
+      "Concentration → insight relationship": "Co-arising and tracked through the three flavors. High equanimity — the ability to allow experience without resistance — is considered as important as concentration for insight to arise. The system does not require a specific sequential relationship between them; they are cultivated simultaneously and their balance adjusts by practitioner and session.",
+      "Key emphasis": "Scientific decomposability and secular accessibility. The system is designed to be teachable to people with no Buddhist background and to be studied empirically. The math-like precision (techniques are written as formulas: 'Focus In = Feel In + Hear In + See In') makes it unusually clear as a pedagogy, even if it feels artificial to some practitioners.",
+      "Main risk or limitation": "The decomposition can feel intellectualizing or mechanical — breaking experience into labeled components can prevent the kind of open, non-conceptual awareness that many traditions see as the goal. The secular framing, while valuable for accessibility, may underweight the ethical and relational dimensions (sīla, kalyāṇa-mittatā) that traditional frameworks treat as foundational."
+    }
+  },
+  {
+    name: "Tejaniya",
+    tag: "Burmese Theravāda — choiceless awareness",
+    summary: "Attitude is the practice; awareness sustains itself when curiosity and ease are present.",
+    dims: {
+      "Role of samādhi": "Samādhi in the concentrative sense is de-emphasized. The practice is awareness of awareness — knowing that knowing is occurring — and this requires relaxation rather than efforting. Striving for samādhi is seen as a potential obstacle; the quality of the knowing mind is more important than the stability of any particular object.",
+      "Primary object": "Awareness itself — the knowing quality of mind rather than any particular sensory content. There is no fixed object. The practitioner rests in choiceless awareness, noticing whatever is most prominent while maintaining interest in the mind that is noticing. The subject side of experience is the practice ground.",
+      "How mindfulness is developed": "Through attitude training before technique. Curiosity, interest, and ease are cultivated so that awareness becomes self-sustaining — it continues without effort because it is intrinsically interesting. The practitioner checks the quality of the mind frequently: 'Is there ease? Is there interest? Is awareness present?' This is the method.",
+      "Concentration → insight relationship": "No sequential logic. Awareness sees clearly when the attitude is right — when there is ease, curiosity, and non-interference. Concentration is a byproduct of sustained, interested awareness rather than a prerequisite. The system trusts that right attitude produces right understanding without needing to construct a particular meditative state first.",
+      "Key emphasis": "The mind observing is the practice. Tejaniya's contribution is consistently pointing to the quality of the knowing rather than the content of what is known. Instructions are minimal; the practitioner is trusted to find their way through sustained, interested presence. The system is unusually non-interventionist.",
+      "Main risk or limitation": "Without sufficient underlying stability, 'just being aware' can collapse into dullness, daydreaming, or unfocused mind-wandering. Practitioners who need more structural support may find the open-ended approach frustrating or directionless. The underdeveloped concentration that the system minimizes can, below a certain threshold, make genuine insight difficult to sustain."
+    }
+  }
+];
+
+const dimOrder = ["Role of samādhi","Primary object","How mindfulness is developed","Concentration → insight relationship","Key emphasis","Main risk or limitation"];
+
+function showHome(){
+  document.getElementById('home').classList.add('active');
+  document.getElementById('detail').classList.remove('active');
+}
+
+function showDetail(i){
+  const t = traditions[i];
+  document.getElementById('d-name').textContent = t.name;
+  document.getElementById('d-tag').textContent = t.tag;
+  const el = document.getElementById('d-dims');
+  el.innerHTML = '';
+  dimOrder.forEach(k => {
+    const isRisk = k === 'Main risk or limitation';
+    const div = document.createElement('div');
+    div.className = 'dim';
+    div.innerHTML = `<div class="dim-label">${k}</div>${isRisk ? '<div class="risk-box"><p class="dim-text">'+t.dims[k]+'</p></div>' : '<p class="dim-text">'+t.dims[k]+'</p>'}`;
+    el.appendChild(div);
+  });
+  document.getElementById('home').classList.remove('active');
+  document.getElementById('detail').classList.add('active');
+}
+
+const grid = document.getElementById('cards');
+traditions.forEach((t,i) => {
+  const c = document.createElement('div');
+  c.className = 'card';
+  c.onclick = () => showDetail(i);
+  c.innerHTML = `<div class="card-name">${t.name}</div><div class="card-tag">${t.tag}</div><div class="card-line">${t.summary}</div><span class="arrow">Read more <i class="ti ti-arrow-right" aria-hidden="true"></i></span>`;
+  grid.appendChild(c);
+});
+</script>
